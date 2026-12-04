@@ -3,6 +3,7 @@
 import os
 
 from flask import Flask
+from markupsafe import escape
 
 from data_manager import DataManager
 from models import db
@@ -22,6 +23,13 @@ data_manager = DataManager()
 def home():
     """Zeigt eine Begrüßung als Testseite."""
     return "Welcome to MoviWeb App!"
+
+
+@app.route("/users")
+def list_users():
+    """Listet alle Nutzer vorübergehend als Text auf."""
+    users = data_manager.get_users()
+    return str(escape(users))
 
 
 os.makedirs(DATA_DIR, exist_ok=True)

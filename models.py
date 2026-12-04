@@ -16,6 +16,10 @@ class User(db.Model):
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     name = db.Column(db.String(NAME_LENGTH), nullable=False)
 
+    def __repr__(self):
+        """Gibt den Nutzer lesbar aus."""
+        return f"User {self.id}: {self.name}"
+
 
 class Movie(db.Model):
     """Ein Lieblingsfilm eines Nutzers."""
