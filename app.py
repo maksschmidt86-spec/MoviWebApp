@@ -138,6 +138,18 @@ def delete_movie(user_id, movie_id):
         flash("Der Film wurde gelöscht.")
     return back
 
+@app.errorhandler(404)
+def page_not_found(error):
+    """Zeigt eine eigene Seite für unbekannte Adressen."""
+    return render_template("404.html"), 404
+
+
+@app.errorhandler(500)
+def internal_error(error):
+    """Setzt die Datenbanksitzung zurück und zeigt eine Fehlerseite."""
+    db.session.rollback()
+    return render_template("500.html"), 500
+
 
 os.makedirs(DATA_DIR, exist_ok=True)
 with app.app_context():
