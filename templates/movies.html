@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Filme von {{ user.name }}</h1>
+
+<form action="{{ url_for('add_movie', user_id=user.id) }}" method="post">
+    <label for="title">Filmtitel:</label>
+    <input type="text" id="title" name="title" maxlength="200" required>
+    <button type="submit">Hinzufügen</button>
+</form>
+
+{% if movies %}
+<ul>
+    {% for movie in movies %}
+    <li>
+        {% if movie.poster_url %}
+        <img src="{{ movie.poster_url }}" alt="Poster von {{ movie.name }}" width="150">
+        {% endif %}
+        <p>
+            <strong>{{ movie.name }}</strong>
+            ({{ movie.year or "Jahr unbekannt" }}),
+            Regie: {{ movie.director or "unbekannt" }}
+        </p>
+
+        <form action="{{ url_for('update_movie', user_id=user.id, movie_id=movie.id) }}" method="post">
+            <input type="text" name="title" value="{{ movie.name }}"
+                   maxlength="200" aria-label="Neuer Titel" required>
+            <button type="submit">Titel ändern</button>
+        </form>
+
+        <form action="{{ url_for('delete_movie', user_id=user.id, movie_id=movie.id) }}" method="post">
+            <button type="submit">Löschen</button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Noch keine Filme vorhanden.</p>
+{% endif %}
+{% endblock %}

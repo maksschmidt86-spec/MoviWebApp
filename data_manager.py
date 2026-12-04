@@ -19,7 +19,14 @@ class DataManager:
     def get_users(self):
         """Gibt alle Nutzer, nach Namen sortiert, zurück."""
         return db.session.scalars(select(User).order_by(User.name)).all()
+    def get_user(self, user_id):
+        """Gibt den Nutzer zurück oder None."""
+        return db.session.get(User, user_id)
 
+    def get_movie(self, movie_id):
+        """Gibt den Film zurück oder None."""
+        return db.session.get(Movie, movie_id)
+    
     def get_movies(self, user_id):
         """Gibt alle Filme eines Nutzers zurück."""
         query = (
