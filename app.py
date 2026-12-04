@@ -10,9 +10,8 @@ from data_manager import DataManager
 from models import NAME_LENGTH, TITLE_LENGTH, Movie, db
 from omdb import OMDbError, fetch_movie
 
-load_dotenv()
-
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+load_dotenv(os.path.join(BASE_DIR, ".env"))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 DATABASE_PATH = os.path.join(DATA_DIR, "movies.db")
 
@@ -137,6 +136,7 @@ def delete_movie(user_id, movie_id):
     else:
         flash("Der Film wurde gelöscht.")
     return back
+
 
 @app.errorhandler(404)
 def page_not_found(error):
