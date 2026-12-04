@@ -7,15 +7,18 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <header>
-        <h1>🎬 MoviWeb App</h1>
-        <nav>
-            <a href="{{ url_for('home') }}">Startseite</a>
-        </nav>
-    </header>
+<header>
+    <h1>🎬 MoviWeb App</h1>
+    <nav>
+        <a href="{{ url_for('index') }}">Startseite</a>
+    </nav>
+</header>
 
-    <main class="container">
-        {% block content %}{% endblock %}
-    </main>
+<main class="container">
+    {% for message in get_flashed_messages() %}
+    <p><strong>{{ message }}</strong></p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+</main>
 </body>
 </html>
